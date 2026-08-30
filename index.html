@@ -1,0 +1,136 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>No puedo cambiar el ayer, pero sí el mañana</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial;color:#392445;background:#fff8ff}nav{position:fixed;top:0;width:100%;z-index:9;background:#38105ddd;color:white;text-align:center;padding:16px}nav a{color:white;margin:0 12px;text-decoration:none}section{padding:90px 7%}#inicio{min-height:100vh;display:grid;place-items:center;text-align:center;color:white;background:linear-gradient(135deg,#35105d,#762bb9,#b05be0)}h1{font:italic clamp(44px,8vw,86px) Georgia;margin:0 0 25px}#inicio p{font-size:19px;max-width:760px;line-height:1.7}h2{text-align:center;font:italic 46px Georgia;color:#4a146f}.box{max-width:900px;margin:auto;background:white;padding:38px;border-radius:25px;box-shadow:0 15px 40px #4a146f22;line-height:1.9}.gallery{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery img{width:100%;height:350px;object-fit:cover;border:5px solid white;border-radius:22px;box-shadow:0 12px 30px #4a146f22}.songs{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.song{padding:8px;border-radius:24px;background:linear-gradient(135deg,#d9b7ff,#fff,#ffcfe0);box-shadow:0 12px 30px #4a146f22}.song img{width:100%;display:block;border-radius:17px}.video{max-width:950px;margin:auto;background:white;padding:14px;border-radius:25px;box-shadow:0 15px 40px #4a146f22}video{width:100%;max-height:75vh;border-radius:17px;background:#111}.music{position:fixed;right:15px;bottom:15px;z-index:10;background:#38105d;color:white;padding:10px 14px;border-radius:30px}button{border:0;border-radius:50%;width:38px;height:38px}@media(max-width:700px){.gallery,.songs{grid-template-columns:1fr 1fr}}@media(max-width:480px){.gallery,.songs{grid-template-columns:1fr}}
+
+#perdon{background:linear-gradient(180deg,#fff8ff,#f4e8ff)}
+.letter-wrap{max-width:900px;margin:auto;position:relative}
+.letter-card{background:#fffdfd;padding:55px 8%;border-radius:10px 10px 28px 28px;border-top:8px solid #a85bd4;box-shadow:0 18px 45px #4a146f25;position:relative}
+.letter-card:before{content:"💜";position:absolute;right:28px;top:20px;font-size:26px}
+.letter-card h3{font:italic 48px Georgia;color:#5c1b86;text-align:center;margin:0 0 30px}
+.letter-card p{font:22px/1.9 Georgia,serif;color:#432c4d;margin:0}
+
+.falling-heart{
+  position:fixed;
+  top:-40px;
+  z-index:40;
+  pointer-events:none;
+  font-size:18px;
+  opacity:.8;
+  animation:fallHeart linear forwards;
+}
+@keyframes fallHeart{
+  0%{transform:translateY(-40px) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+.play-overlay{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(33,7,53,.72);
+  backdrop-filter:blur(7px);
+}
+.play-card{
+  width:min(520px,92vw);
+  text-align:center;
+  padding:36px 28px;
+  border-radius:30px;
+  background:linear-gradient(145deg,#fff,#f6eaff);
+  box-shadow:0 24px 70px rgba(0,0,0,.3);
+  border:2px solid #d7b8ff;
+}
+.play-card .icon{
+  font-size:48px;
+  margin-bottom:8px;
+}
+.play-card h3{
+  margin:0 0 12px;
+  font:italic 34px Georgia,serif;
+  color:#4d176f;
+}
+.play-card p{
+  margin:0 0 22px;
+  line-height:1.6;
+  color:#5f4568;
+}
+.play-main{
+  border:none;
+  width:auto;
+  height:auto;
+  padding:15px 24px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(135deg,#6f2dbd,#9b5de5);
+  color:white;
+  box-shadow:0 10px 25px rgba(111,45,189,.35);
+}
+.play-main:hover{
+  transform:translateY(-2px);
+}
+
+</style></head><body>
+
+<div class="play-overlay" id="playOverlay">
+  <div class="play-card">
+    <div class="icon">💜🎵</div>
+    <h3>Antes de continuar...</h3>
+    <p>Presiona el botón para reproducir la canción y comenzar la página con música.</p>
+    <button class="play-main" id="startExperience">▶ Reproducir antes de continuar</button>
+  </div>
+</div>
+
+<nav><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#fotos">Fotos</a><a href="#canciones">Canciones</a><a href="#video">Video</a><a href="#perdon">Perdón</a></nav>
+<div class="music"><button id="b">▶</button> 💜<audio id="a" loop src="musica.mp3"></audio></div>
+<section id="inicio"><div><div style="font-size:55px">💜</div><h1>No puedo cambiar el ayer, pero sí el mañana</h1><p>No todo es fácil de la vida, por eso no me cansare de intentarlo aunque sea muy difícil.</p></div></section>
+<section id="nosotros"><h2>Nosotros</h2><div class="box">ola🌊 ¿Recuerdas como empezó todo? Recuerdo que varios días atrás antes de que tu y yo habláramos, no dejaba de verte hace mucho que tu me gustabas pero siempre fui muy tímido para esto del amor, bueno para todo, recuerdo que ese shipeo de nosotros fue el primer paso par una relación tan especial para mi. Aquí hay unos momentos mas especiales para mi y quiero que también tu los veas me tarde varias horas escribir y hacer algo así porque me dan muchas ganas de llorar perdón.</div></section>
+<section id="fotos"><h2>Nuestros momentos 📸</h2><div class="gallery"><img src="foto1.jpeg"><img src="foto2.jpeg"><img src="foto3.jpg"><img src="foto4.JPEG"><img src="foto5.jpg"><img src="foto6.JPEG"></div></section>
+<section id="canciones"><h2>Canciones con las que me identifico ahora 🎧</h2><div class="songs"><div class="song"><img src="c1.jpeg"></div><div class="song"><img src="c2.jpeg"></div><div class="song"><img src="c3.jpeg"></div><div class="song"><img src="c4.jpeg"></div><div class="song"><img src="c5.jpeg"></div><div class="song"><img src="c6.jpeg"></div><div class="song"><img src="c7.jpeg"></div><div class="song"><img src="c8.jpeg"></div><div class="song"><img src="c9.jpeg"></div><div class="song"><img src="c10.jpeg"></div><div class="song"><img src="c11.jpeg"></div><div class="song"><img src="c12.jpeg"></div></div></section>
+<section id="video"><h2>Nuestro video 🎥</h2><div class="video"><video controls src="video.mp4"></video></div></section>
+<script>const a=document.getElementById('a'),b=document.getElementById('b');b.onclick=()=>{a.paused?(a.play(),b.textContent='❚❚'):(a.pause(),b.textContent='▶')}
+const overlay=document.getElementById('playOverlay');
+const startBtn=document.getElementById('startExperience');
+
+if(startBtn){
+  startBtn.addEventListener('click', async ()=>{
+    try{
+      await a.play();
+      b.textContent='❚❚';
+    }catch(e){}
+    overlay.style.opacity='0';
+    overlay.style.transition='opacity .45s ease';
+    setTimeout(()=>overlay.remove(),450);
+  });
+}
+
+const heartSymbols=['💜','💗','💕','♡','✨'];
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.className='falling-heart';
+  heart.textContent=heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(14+Math.random()*16)+'px';
+  heart.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,700);
+for(let i=0;i<7;i++) setTimeout(createHeart,i*300);
+
+</script>
+<section id="perdon">
+  <h2>Perdón</h2>
+  <div class="letter-wrap">
+    <div class="letter-card">
+      <h3>Perdón</h3>
+      <p>Monse yo no soy bueno para hacer manualidades pero dedique todo un día para poder hacer esto y que quedara todo perfecto.<br><br>Te pido perdón por todas esas cosas que no puedes sacar de tu mente, perdón por todo el esfuerzo que hiciste para que yo estuviera bien contigo, por esos malos ratos que te hice pasar, a pesar de que no soy bueno amando trate de serlo pero hubo muchas caídas y varias de ellas por mi culpa, perdóname por todo ahora que ya no estas conmigo vas a estar mejor pero sinceramente no quiero que te alejes de mi, quiero ser lo mejor para ti demostrártelo con hechos, porque mi amor hacia ti nunca se va acabar mientras yo viva siempre tendrás alguien que te amara con todas sus fuerzas a pesar de lo débil que se sienta, no voy a olvidarte nunca y siempre SIEMPRE te voy amar adiós mi cachita por hoy es todo.</p>
+    </div>
+  </div>
+</section>
+</body></html>
